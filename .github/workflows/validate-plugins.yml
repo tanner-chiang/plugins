@@ -12,6 +12,9 @@ on:
       - "harness/**"
       - "scripts/**"
       - ".github/workflows/validate-plugins.yml"
+      - ".github/workflows/sync-pstack.yml"
+      - ".github/scripts/prepare-pstack-sync.sh"
+      - ".github/pstack-upstream"
 
 jobs:
   validate:

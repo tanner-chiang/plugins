@@ -34,6 +34,17 @@ Use the [Codex adapter](./codex.md) rather than the upstream Cursor setup, model
 
 Cursor consumes `pstack/` directly. It is the **only source** for both generated packages. The source is Lauren Tan's pstack (see [LICENSE](../../LICENSE)). Never copy one release into the other. Edit skills, scripts, playbooks, roles, references, guides and adapter documents in `pstack/`. The fork owns the platform registrations and build tooling. Version both release trees together with their shared generated README and index.
 
+### Scheduled GitHub sync
+
+Once `.github/workflows/sync-pstack.yml` is on the default branch of `tanner-chiang/plugins`, enable Actions in the fork. Under **Settings → Actions → General → Workflow permissions**, allow GitHub Actions to create and approve pull requests. The workflow only creates PRs; it never approves or merges them. No personal access token is needed.
+
+- **Actions → Sync pstack from upstream → Run workflow** on the default branch starts a dry run by default. Inspect the proposed diff summary and validation logs. Uncheck `dry_run` to propose a PR immediately. The daily run at **03:17 UTC** proposes changes automatically.
+- The job fetches `cursor/plugins:main` and applies only the `pstack/` source delta by three-way merge. It keeps fork-only adapters, ignores unrelated plugins and upstream build tooling, regenerates both packages and runs the Node 22 checks. It does not merge the entire upstream Git history or update a local installation.
+- The first run uses the shared Git ancestor. Subsequent PRs carry `.github/pstack-upstream`, the last imported upstream commit that changed `pstack/`. Merge it together with its source and generated changes, even if squashing. Do not advance it by hand. A newer full upstream merge takes precedence.
+- No source changes means no PR. Review an existing `automation/pstack-` PR before expecting a new one. On conflicts, invalid history, validation failure or branch drift, inspect the failed job and reconcile manually; no automatic conflict resolution or force-push. After merging, update your local checkout and rerun `codex plugin add pstack@cursor-plugins`.
+
+### Manual full upstream merge
+
 Use Node.js 22 as in CI. Check that `upstream` points to `cursor/plugins` before fetching. If it is missing, add it once yourself with `git remote add upstream https://github.com/cursor/plugins.git`. Start with a clean worktree; stop and review unexpected changes.
 
 ```sh

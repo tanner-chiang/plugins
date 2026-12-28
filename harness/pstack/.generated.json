@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checksum": "3e11eacc46d68fc3ec96651b06fa635ac74b463a04e03115d0a173a56ff50ef1",
+  "checksum": "9eee9c8bc24f354fbad8e323176e8a10c809c302f6551a78fde5a67818c051a2",
   "files": {
     "README.md": "644:42fa540d0806e35c149db2b140af776f03ec42934518bae608de0c372318cc30",
     "claude-code/.claude-plugin/plugin.json": "644:2c873f28bbb638662ccbf5fcd9600c26fe872b63eb04a1fb29e773fe4044a622",
@@ -653,7 +653,7 @@
     "codex/docs/guide/images/router.jpg": "644:525843055a4efd2b10acc50a8652fd02b0834ea733a8a2f895c1eb89036017da",
     "codex/docs/guide/images/understanding.jpg": "644:b60587e9a9bbe2550e93be9819cf0cd4acf77d90fac769a0c43d82bd8e34e279",
     "codex/docs/guide/images/verification.jpg": "644:2a76b52007a1cd2866ba67fd47d7d9ef3e1118bb5a09c4665eee8c3f161bd09a",
-    "codex/docs/harness/codex-install.md": "644:eb63f5b879df8ec1906f02fe623f8b4e8cf8d6d3c2fddfe8ddf03fda737cc444",
+    "codex/docs/harness/codex-install.md": "644:6f5282e165e487d38050351b7f58c7e864f965b11965a33958ee9d2f1133cf96",
     "codex/docs/harness/codex.md": "644:04a12af2807fa0ff3f9b258b35c46d12de7260179e539f4204c7de399f293fde",
     "codex/plugin.json": "644:2c873f28bbb638662ccbf5fcd9600c26fe872b63eb04a1fb29e773fe4044a622",
     "codex/skills/architect/SKILL.md": "644:4b6792079f0e50025028fcaf90a6a36717d65d59e78c416b1623eccab4dab662",
