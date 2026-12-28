@@ -5,12 +5,16 @@ on:
     paths:
       - ".cursor-plugin/marketplace.json"
       - ".claude-plugin/marketplace.json"
+      - ".agents/plugins/marketplace.json"
       - "**/plugin.json"
       - "schemas/**"
       - "pstack/**"
       - "harness/**"
       - "scripts/**"
       - ".github/workflows/validate-plugins.yml"
+      - ".github/workflows/sync-pstack.yml"
+      - ".github/scripts/prepare-pstack-sync.sh"
+      - ".github/pstack-upstream"
 
 jobs:
   validate:
@@ -28,7 +32,7 @@ jobs:
       - name: Validate plugin definitions
         run: node scripts/validate-plugins.mjs
 
-      - name: Test the new plugin auto-merge check
+      - name: Test plugin checks and pstack harnesses
         run: node --test scripts/test/*.test.mjs
 
       - name: Check generated pstack harness trees
